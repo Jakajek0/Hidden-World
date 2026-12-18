@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bdojdj500wxc1"]
+
+[ext_resource type="Texture2D" uid="uid://bjsdjik33eges" path="res://Meshes/Main_Char/Textures/Main_Char_3.png" id="1_88j51"]
+
+[resource]
+resource_name = "DORHAIR.001"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_88j51")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0

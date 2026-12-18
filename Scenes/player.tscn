@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://lju458t2q7vy"]
+
+[ext_resource type="Script" uid="uid://byaaphxs45m18" path="res://Scripts/Player.gd" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://clapjhjw7fbch" path="res://Meshes/Main_Char/Main_Char.fbx" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://ddk2lw4jaulbj" path="res://Scripts/Camera_Rig.gd" id="2_vgqql"]
+[ext_resource type="AnimationLibrary" uid="uid://ccbol3umhv4q" path="res://Animations/AnimationLibrary_Godot_Standard.glb" id="4_fkybt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y4ycm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nt0jr"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vgqql"]
+animation = &"AnimationLibrary_Godot_Standard/Walk_Formal"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fkybt"]
+animation = &"AnimationLibrary_Godot_Standard/Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3smsa"]
+animation = &"AnimationLibrary_Godot_Standard/Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x3wgy"]
+animation = &"AnimationLibrary_Godot_Standard/Idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_3smsa"]
+xfade_time = 0.2
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "walk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "sprint"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "fall"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vgqql"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vgqql"]
+graph_offset = Vector2(-859.42395, 91.95088)
+nodes/output/position = Vector2(900, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_x3wgy")
+nodes/Animation/position = Vector2(-980, 80)
+nodes/movement/node = SubResource("AnimationNodeTransition_3smsa")
+nodes/movement/position = Vector2(80, 300)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_vgqql")
+"nodes/Animation 2/position" = Vector2(-980, 340)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_fkybt")
+"nodes/Animation 3/position" = Vector2(-980, 600)
+nodes/walkSpeed/node = SubResource("AnimationNodeTimeScale_vgqql")
+nodes/walkSpeed/position = Vector2(-460, 340)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_3smsa")
+"nodes/Animation 4/position" = Vector2(-980, 840)
+node_connections = [&"output", 0, &"movement", &"movement", 0, &"Animation", &"movement", 1, &"walkSpeed", &"movement", 2, &"Animation 3", &"movement", 3, &"Animation 4", &"walkSpeed", 0, &"Animation 2"]
+
+[node name="Player" type="CharacterBody3D" unique_id=965041522]
+floor_snap_length = 0.25
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=701459178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_y4ycm")
+
+[node name="CameraRig" type="SpringArm3D" parent="." unique_id=195522472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+top_level = true
+shape = SubResource("SphereShape3D_nt0jr")
+spring_length = 2.5
+script = ExtResource("2_vgqql")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2116992798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Main_Char" parent="." unique_id=177990817 instance=ExtResource("2_cvnsp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="Main_Char/root" parent_id_path=PackedInt32Array(177990817, 820516496) index="0" unique_id=45258877]
+bones/0/position = Vector3(0.0043697814, 0.8503221, -0.08542537)
+bones/0/rotation = Quaternion(-0.03721057, -0.115933016, -0.004346334, 0.99255025)
+bones/2/rotation = Quaternion(0.050383024, 0.00011082225, 0.00012859316, 0.99873)
+bones/3/rotation = Quaternion(0.15099238, 0.00033153416, 0.00038426227, 0.98853487)
+bones/4/rotation = Quaternion(-0.09990476, -0.0002209531, -0.00025714608, 0.994997)
+bones/5/rotation = Quaternion(0.06465929, 0.09575218, 0.0075518438, 0.99327433)
+bones/7/rotation = Quaternion(0.54779625, -0.47264683, -0.47628224, -0.49967945)
+bones/8/rotation = Quaternion(0.068849914, 0.8212826, -0.5662689, -0.0096991025)
+bones/11/rotation = Quaternion(0.28866276, 0.55474097, -0.2096625, 0.7516503)
+bones/14/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
+bones/15/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
+bones/16/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
+bones/17/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
+bones/20/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
+bones/21/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
+bones/22/rotation = Quaternion(0.62334156, 1.00582824e-07, 4.2319293e-06, 0.78194964)
+bones/25/rotation = Quaternion(0.6288947, 0.029734796, 4.351139e-06, 0.77692175)
+bones/26/rotation = Quaternion(0.62273216, 0.027554482, 4.5001507e-06, 0.78194976)
+bones/27/rotation = Quaternion(0.62266874, 0.028961398, 4.3213377e-06, 0.78194946)
+bones/30/rotation = Quaternion(0.6291981, 0.022413792, 4.11272e-06, 0.7769218)
+bones/31/rotation = Quaternion(0.62294656, 0.022176204, 4.470349e-06, 0.7819501)
+bones/32/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
+bones/35/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
+bones/36/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
+bones/37/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
+bones/39/rotation = Quaternion(0.49570578, 0.5237914, 0.5289251, -0.44738883)
+bones/40/rotation = Quaternion(-0.0362836, 0.82179177, -0.5685481, 0.009738249)
+bones/43/rotation = Quaternion(0.18240309, -0.6685884, 0.18508995, 0.6967499)
+bones/46/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
+bones/47/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
+bones/48/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
+bones/49/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
+bones/52/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
+bones/53/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
+bones/54/rotation = Quaternion(0.62334144, -2.2351742e-07, -4.4703484e-06, 0.78194976)
+bones/57/rotation = Quaternion(0.6288943, -0.0297349, -4.470348e-06, 0.7769219)
+bones/58/rotation = Quaternion(0.6227327, -0.02755458, -4.410744e-06, 0.7819494)
+bones/59/rotation = Quaternion(0.6226684, -0.028961532, -4.4703493e-06, 0.78194976)
+bones/62/rotation = Quaternion(0.6291978, -0.022414071, -4.202128e-06, 0.77692205)
+bones/63/rotation = Quaternion(0.6229472, -0.022176376, -4.321337e-06, 0.78194946)
+bones/64/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.7819497)
+bones/67/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
+bones/68/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
+bones/69/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
+bones/71/rotation = Quaternion(-0.00080801273, 0.14643197, 0.98245215, -0.115520455)
+bones/74/rotation = Quaternion(0.019412715, 0.9776516, -0.17737734, 0.111166194)
+bones/75/rotation = Quaternion(-0.0949259, 0.7203888, -0.6870151, 0.006264642)
+bones/80/rotation = Quaternion(0.0009128328, -0.084239945, 0.98786175, 0.1305074)
+bones/83/rotation = Quaternion(-0.044268426, 0.9256005, -0.12190805, -0.3555875)
+bones/84/rotation = Quaternion(0.1711755, 0.6306276, -0.75697273, 0.0003617555)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Main_Char" unique_id=960978092]
+deterministic = true
+libraries/AnimationLibrary_Godot_Standard = ExtResource("4_fkybt")
+autoplay = &"AnimationLibrary_Godot_Standard/Idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=704386730]
+root_node = NodePath("../Main_Char")
+tree_root = SubResource("AnimationNodeBlendTree_vgqql")
+anim_player = NodePath("../Main_Char/AnimationPlayer")
+parameters/movement/current_state = "idle"
+parameters/movement/transition_request = ""
+parameters/movement/current_index = 0
+parameters/movement/observer = null
+parameters/walkSpeed/scale = 1.0
+
+[editable path="Main_Char"]
