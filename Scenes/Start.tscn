@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://lju458t2q7vy" path="res://Scenes/player.tscn" id="1_og4jd"]
 [ext_resource type="PackedScene" uid="uid://b85ox2ybnfbhl" path="res://Meshes/Test_Env/test_level.glb" id="2_nt0jr"]
+[ext_resource type="Script" uid="uid://f5eypo6ppmf4" path="res://Scripts/TestInteract.gd" id="3_y4ycm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nm4sf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,6 +16,10 @@ background_mode = 2
 sky = SubResource("Sky_og4jd")
 glow_enabled = true
 
+[sub_resource type="BoxMesh" id="BoxMesh_nt0jr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y4ycm"]
+
 [node name="Node3D" type="Node3D" unique_id=250145793]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1382841353]
@@ -27,3 +32,13 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=965041522 instance=ExtResource("1_og4jd")]
 
 [node name="test_level" parent="." unique_id=1648830375 instance=ExtResource("2_nt0jr")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1039392568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61726975, -7.3439574)
+script = ExtResource("3_y4ycm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=990007508]
+mesh = SubResource("BoxMesh_nt0jr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=646856167]
+shape = SubResource("BoxShape3D_y4ycm")

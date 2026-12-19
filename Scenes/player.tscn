@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://byaaphxs45m18" path="res://Scripts/Player.gd" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://clapjhjw7fbch" path="res://Meshes/Main_Char/Main_Char.fbx" id="2_cvnsp"]
 [ext_resource type="Script" uid="uid://ddk2lw4jaulbj" path="res://Scripts/Camera_Rig.gd" id="2_vgqql"]
+[ext_resource type="Script" uid="uid://jw0hhne3x07g" path="res://Scripts/Interaction.gd" id="3_fkybt"]
 [ext_resource type="AnimationLibrary" uid="uid://ccbol3umhv4q" path="res://Animations/AnimationLibrary_Godot_Standard.glb" id="4_fkybt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y4ycm"]
@@ -17,6 +18,15 @@ animation = &"AnimationLibrary_Godot_Standard/Sprint"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3smsa"]
 animation = &"AnimationLibrary_Godot_Standard/Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8erm5"]
+animation = &"AnimationLibrary_Godot_Standard/Roll"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f1ek2"]
+animation = &"AnimationLibrary_Godot_Standard/Jump_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tx1dd"]
+animation = &"AnimationLibrary_Godot_Standard/Jump_Land"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x3wgy"]
 animation = &"AnimationLibrary_Godot_Standard/Idle"
@@ -35,33 +45,53 @@ input_2/name = "sprint"
 input_2/auto_advance = false
 input_2/break_loop_at_end = false
 input_2/reset = true
-input_3/name = "fall"
+input_3/name = "jumpStart"
 input_3/auto_advance = false
 input_3/break_loop_at_end = false
 input_3/reset = true
+input_4/name = "fall"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+input_5/name = "jumpLand"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+input_6/name = "roll"
+input_6/auto_advance = false
+input_6/break_loop_at_end = false
+input_6/reset = true
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vgqql"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vgqql"]
-graph_offset = Vector2(-859.42395, 91.95088)
+graph_offset = Vector2(-801.2405, -40.399353)
 nodes/output/position = Vector2(900, 140)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_x3wgy")
 nodes/Animation/position = Vector2(-980, 80)
 nodes/movement/node = SubResource("AnimationNodeTransition_3smsa")
 nodes/movement/position = Vector2(80, 300)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_vgqql")
-"nodes/Animation 2/position" = Vector2(-980, 340)
+"nodes/Animation 2/position" = Vector2(-1000, 260)
 "nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_fkybt")
-"nodes/Animation 3/position" = Vector2(-980, 600)
+"nodes/Animation 3/position" = Vector2(-980, 440)
 nodes/walkSpeed/node = SubResource("AnimationNodeTimeScale_vgqql")
-nodes/walkSpeed/position = Vector2(-460, 340)
+nodes/walkSpeed/position = Vector2(-520, 300)
 "nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_3smsa")
-"nodes/Animation 4/position" = Vector2(-980, 840)
-node_connections = [&"output", 0, &"movement", &"movement", 0, &"Animation", &"movement", 1, &"walkSpeed", &"movement", 2, &"Animation 3", &"movement", 3, &"Animation 4", &"walkSpeed", 0, &"Animation 2"]
+"nodes/Animation 4/position" = Vector2(-980, 800)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_8erm5")
+"nodes/Animation 5/position" = Vector2(-380, 980)
+"nodes/Animation 6/node" = SubResource("AnimationNodeAnimation_f1ek2")
+"nodes/Animation 6/position" = Vector2(-1000, 620)
+"nodes/Animation 7/node" = SubResource("AnimationNodeAnimation_tx1dd")
+"nodes/Animation 7/position" = Vector2(-1000, 980)
+node_connections = [&"output", 0, &"movement", &"movement", 0, &"Animation", &"movement", 1, &"walkSpeed", &"movement", 2, &"Animation 3", &"movement", 3, &"Animation 6", &"movement", 4, &"Animation 4", &"movement", 5, &"Animation 7", &"movement", 6, &"Animation 5", &"walkSpeed", 0, &"Animation 2"]
 
 [node name="Player" type="CharacterBody3D" unique_id=965041522]
 floor_snap_length = 0.25
 script = ExtResource("1_v0iea")
+rollSpeed = 2.0
+landDuration = 0.125
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=701459178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -77,19 +107,25 @@ script = ExtResource("2_vgqql")
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2116992798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
+[node name="InteractionRay" type="RayCast3D" parent="CameraRig/Camera3D" unique_id=43655290 node_paths=PackedStringArray("player", "interactionLabel")]
+target_position = Vector3(0, 0, -4)
+script = ExtResource("3_fkybt")
+player = NodePath("../../..")
+interactionLabel = NodePath("../../../CanvasLayer/InteractionLabel")
+
 [node name="Main_Char" parent="." unique_id=177990817 instance=ExtResource("2_cvnsp")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="GeneralSkeleton" parent="Main_Char/root" parent_id_path=PackedInt32Array(177990817, 820516496) index="0" unique_id=45258877]
-bones/0/position = Vector3(0.0043697814, 0.8503221, -0.08542537)
-bones/0/rotation = Quaternion(-0.03721057, -0.115933016, -0.004346334, 0.99255025)
-bones/2/rotation = Quaternion(0.050383024, 0.00011082225, 0.00012859316, 0.99873)
-bones/3/rotation = Quaternion(0.15099238, 0.00033153416, 0.00038426227, 0.98853487)
-bones/4/rotation = Quaternion(-0.09990476, -0.0002209531, -0.00025714608, 0.994997)
-bones/5/rotation = Quaternion(0.06465929, 0.09575218, 0.0075518438, 0.99327433)
-bones/7/rotation = Quaternion(0.54779625, -0.47264683, -0.47628224, -0.49967945)
-bones/8/rotation = Quaternion(0.068849914, 0.8212826, -0.5662689, -0.0096991025)
-bones/11/rotation = Quaternion(0.28866276, 0.55474097, -0.2096625, 0.7516503)
+bones/0/position = Vector3(0.0037848672, 0.84854, -0.08572758)
+bones/0/rotation = Quaternion(-0.035198722, -0.11594159, -0.0041113338, 0.9926237)
+bones/2/rotation = Quaternion(0.050377887, 0.000110818844, 0.00012859402, 0.9987303)
+bones/3/rotation = Quaternion(0.15114835, 0.0003315926, 0.00038425715, 0.98851097)
+bones/4/rotation = Quaternion(-0.10069123, -0.00022136525, -0.00025680373, 0.99491775)
+bones/5/rotation = Quaternion(0.056164064, 0.09568345, 0.008376737, 0.99379086)
+bones/7/rotation = Quaternion(0.55116856, -0.47185183, -0.47692657, -0.49609506)
+bones/8/rotation = Quaternion(0.06245604, 0.8202247, -0.5685385, -0.009737913)
+bones/11/rotation = Quaternion(0.28754476, 0.55848, -0.21115302, 0.74888754)
 bones/14/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
 bones/15/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
 bones/16/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
@@ -106,9 +142,9 @@ bones/32/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
 bones/35/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
 bones/36/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
 bones/37/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
-bones/39/rotation = Quaternion(0.49570578, 0.5237914, 0.5289251, -0.44738883)
-bones/40/rotation = Quaternion(-0.0362836, 0.82179177, -0.5685481, 0.009738249)
-bones/43/rotation = Quaternion(0.18240309, -0.6685884, 0.18508995, 0.6967499)
+bones/39/rotation = Quaternion(0.4991486, 0.52257663, 0.52997226, -0.4437271)
+bones/40/rotation = Quaternion(-0.02546815, 0.8235672, -0.5665637, 0.009704166)
+bones/43/rotation = Quaternion(0.17463192, -0.67695415, 0.18130106, 0.6916406)
 bones/46/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
 bones/47/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
 bones/48/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
@@ -125,12 +161,12 @@ bones/64/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.781949
 bones/67/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
 bones/68/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
 bones/69/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
-bones/71/rotation = Quaternion(-0.00080801273, 0.14643197, 0.98245215, -0.115520455)
-bones/74/rotation = Quaternion(0.019412715, 0.9776516, -0.17737734, 0.111166194)
-bones/75/rotation = Quaternion(-0.0949259, 0.7203888, -0.6870151, 0.006264642)
-bones/80/rotation = Quaternion(0.0009128328, -0.084239945, 0.98786175, 0.1305074)
-bones/83/rotation = Quaternion(-0.044268426, 0.9256005, -0.12190805, -0.3555875)
-bones/84/rotation = Quaternion(0.1711755, 0.6306276, -0.75697273, 0.0003617555)
+bones/71/rotation = Quaternion(-0.0008201208, 0.15403886, 0.9810828, -0.117252104)
+bones/74/rotation = Quaternion(0.020486433, 0.9758073, -0.18753064, 0.110511445)
+bones/75/rotation = Quaternion(-0.09527092, 0.7171294, -0.6903686, 0.006334388)
+bones/80/rotation = Quaternion(0.00094613247, -0.07663444, 0.98784053, 0.13526782)
+bones/83/rotation = Quaternion(-0.04927825, 0.9240967, -0.1353489, -0.35397425)
+bones/84/rotation = Quaternion(0.17102802, 0.6250552, -0.76161236, 0.0014633696)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Main_Char" unique_id=960978092]
 deterministic = true
@@ -146,5 +182,14 @@ parameters/movement/transition_request = ""
 parameters/movement/current_index = 0
 parameters/movement/observer = null
 parameters/walkSpeed/scale = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1296301668]
+
+[node name="InteractionLabel" type="Label" parent="CanvasLayer" unique_id=1821032340]
+offset_left = 554.0
+offset_top = 343.0
+offset_right = 639.0
+offset_bottom = 366.0
+text = "[E] Interact"
 
 [editable path="Main_Char"]
