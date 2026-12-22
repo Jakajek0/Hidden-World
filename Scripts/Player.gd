@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Constants to make changing the run/blend speed easier, change these values instead.
 	const RUN_SPEED := 3.5
-	const BLEND_SPEED := 0.2
+	#const BLEND_SPEED := 0.2
 	
 	## Our animation tree that allows for all our animations to transition from one another
 	## updated to include our jump anim. Comment mess, will come back to clean up DON'T REMOVE YET.
