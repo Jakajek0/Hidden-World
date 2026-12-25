@@ -9,7 +9,7 @@ const JUMP_VELOCITY = 4.5
 @onready var camera: Node3D = $CameraRig/Camera3D
 
 ## Player roll variables
-@export var rollSpeed: float = 8.0
+@export var rollSpeed: float = 7.0
 @export var rollDuration: float = 0.75
 var isRolling: bool = false
 var rollTimer: float = 0.0
@@ -21,11 +21,12 @@ var rollDirection: Vector3 = Vector3.ZERO
 var landTimer: float = 0.0
 
 func _physics_process(delta: float) -> void:
-	 # Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
 
 	var wasOnFloor := is_on_floor()
+	
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
@@ -36,15 +37,6 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (camera.global_basis * Vector3(input_dir.x, 0, input_dir.y))
 	direction = Vector3(direction.x, 0, direction.z).normalized() * input_dir.length()
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
-
-	move_and_slide()
-	turnTo(direction)
 	
 	## Rolling section
 	if Input.is_action_just_pressed("roll") and is_on_floor() and not isRolling:
@@ -52,32 +44,44 @@ func _physics_process(delta: float) -> void:
 		isRolling = true
 		rollTimer = rollDuration
 		
-		
 		if direction.length() > 0:
 			rollDirection = direction.normalized()
-			
-			
 		else:
 				rollDirection = -global_transform.basis.z
 				rollDirection.y = 0
 				rollDirection = rollDirection.normalized()
 		animTree.set("parameters/movement/transition_request", "roll")
 		
+	# Rolling Movement
 	if isRolling:
-		rollTimer -= delta
-		
 		velocity.x = rollDirection.x * rollSpeed
 		velocity.z = rollDirection.z * rollSpeed
 		
 		turnTo(rollDirection)
-		move_and_slide()
 		
+	# Normal Movement
+	else:
+		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+			
+		if direction.length() > 0:
+			velocity.x = direction.x * speed
+			velocity.z = direction.z * speed
+		else:
+			velocity.x = 0.0
+			velocity.z = 0.0
+
+		turnTo(direction)
+		
+	move_and_slide()
+	
+	if isRolling:
+		rollTimer -= delta
 		if rollTimer <= 0.0:
 			isRolling = false
 		return
-
 	
-	var currentSpeed:= velocity.length()
+	var currentSpeed := Vector2(velocity.x, velocity.z).length()
 	
 	# Constants to make changing the run/blend speed easier, change these values instead.
 	const RUN_SPEED := 3.5
@@ -105,21 +109,6 @@ func _physics_process(delta: float) -> void:
 		animTree.set("parameters/walkSpeed/scale", walkSpeed)
 	else:
 		animTree.set("parameters/movement/transition_request", "idle")
-	## Our animations that play based on the player's speed (M&K will only change between idle and sprint).
-	#if not is_on_floor():
-	#	animTree.set("parameters/movement/transition_request", "fall")
-	#elif currentSpeed > RUN_SPEED:
-	#	animTree.set("parameters/movement/transition_request", "sprint")
-	#	#animPlayer.play("AnimationLibrary_Godot_Standard/Sprint", BLEND_SPEED)
-	#elif currentSpeed > 0.0:
-	#	animTree.set("parameters/movement/transition_request", "walk")
-	#	var walkSpeed:= lerpf(0.5, 1.75, currentSpeed / RUN_SPEED)
-	#	animTree.set("parameters/walkSpeed/scale", walkSpeed)
-	#	#animPlayer.play("AnimationLibrary_Godot_Standard/Walk_Formal", BLEND_SPEED, lerp(0.5, 1.75, currentSpeed/RUN_SPEED))
-	#else:
-	#	animTree.set("parameters/movement/transition_request", "idle")
-	#	#animPlayer.play("AnimationLibrary_Godot_Standard/Idle")
-	
 	
 func turnTo(direction: Vector3) -> void:
 	if direction.length() > 0:

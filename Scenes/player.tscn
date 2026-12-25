@@ -65,7 +65,7 @@ input_6/reset = true
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vgqql"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vgqql"]
-graph_offset = Vector2(-801.2405, -40.399353)
+graph_offset = Vector2(-358, 155)
 nodes/output/position = Vector2(900, 140)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_x3wgy")
 nodes/Animation/position = Vector2(-980, 80)
@@ -90,7 +90,6 @@ node_connections = [&"output", 0, &"movement", &"movement", 0, &"Animation", &"m
 [node name="Player" type="CharacterBody3D" unique_id=965041522]
 floor_snap_length = 0.25
 script = ExtResource("1_v0iea")
-rollSpeed = 2.0
 landDuration = 0.125
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=701459178]
@@ -117,15 +116,15 @@ interactionLabel = NodePath("../../../CanvasLayer/InteractionLabel")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="GeneralSkeleton" parent="Main_Char/root" parent_id_path=PackedInt32Array(177990817, 820516496) index="0" unique_id=45258877]
-bones/0/position = Vector3(0.005080134, 0.8532298, -0.08481206)
-bones/0/rotation = Quaternion(-0.042046636, -0.115910485, -0.0049111876, 0.9923572)
-bones/2/rotation = Quaternion(0.048295997, 0.00010967205, 0.00012945416, 0.9988331)
-bones/3/rotation = Quaternion(0.14445935, 0.00032802683, 0.0003871526, 0.9895107)
-bones/4/rotation = Quaternion(-0.09649409, -0.00021911594, -0.00025858538, 0.9953336)
-bones/5/rotation = Quaternion(0.07784705, 0.095783286, 0.007159598, 0.9923277)
-bones/7/rotation = Quaternion(0.54220754, -0.47393128, -0.47519398, -0.50556)
-bones/8/rotation = Quaternion(0.082560256, 0.8235674, -0.5610956, -0.009610593)
-bones/11/rotation = Quaternion(0.29102618, 0.5467093, -0.2064618, 0.7574869)
+bones/0/position = Vector3(0.0047939513, 0.85312796, -0.08401949)
+bones/0/rotation = Quaternion(-0.046878833, -0.11588518, -0.005475607, 0.9921407)
+bones/2/rotation = Quaternion(0.043259393, 0.000106906155, 0.00013147309, 0.9990639)
+bones/3/rotation = Quaternion(0.12936059, 0.0003199218, 0.0003934851, 0.99159753)
+bones/4/rotation = Quaternion(-0.086375095, -0.00021361891, -0.0002627385, 0.99626267)
+bones/5/rotation = Quaternion(0.07014047, 0.09554682, 0.009844413, 0.9929019)
+bones/7/rotation = Quaternion(0.54215425, -0.4739434, -0.4751835, -0.5056157)
+bones/8/rotation = Quaternion(0.093001336, 0.8253219, -0.55686945, -0.009538074)
+bones/11/rotation = Quaternion(0.29257178, 0.5413597, -0.20433071, 0.7613018)
 bones/14/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
 bones/15/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
 bones/16/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
@@ -142,9 +141,9 @@ bones/32/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
 bones/35/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
 bones/36/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
 bones/37/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
-bones/39/rotation = Quaternion(0.490015, 0.5257569, 0.52717143, -0.453382)
-bones/40/rotation = Quaternion(-0.054258864, 0.8189148, -0.5712608, 0.009784626)
-bones/43/rotation = Quaternion(0.19166164, -0.655433, 0.18744358, 0.70607245)
+bones/39/rotation = Quaternion(0.4899608, 0.5257753, 0.52715456, -0.45343888)
+bones/40/rotation = Quaternion(-0.0544296, 0.8188881, -0.5712826, 0.009785089)
+bones/43/rotation = Quaternion(0.17924888, -0.65851593, 0.17585972, 0.70943654)
 bones/46/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
 bones/47/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
 bones/48/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
@@ -161,12 +160,12 @@ bones/64/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.781949
 bones/67/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
 bones/68/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
 bones/69/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
-bones/71/rotation = Quaternion(-0.00078773283, 0.13172293, 0.9848681, -0.11262004)
-bones/74/rotation = Quaternion(0.017424958, 0.9807384, -0.15888123, 0.112273395)
-bones/75/rotation = Quaternion(-0.09453175, 0.7262152, -0.6809084, 0.0062583336)
-bones/80/rotation = Quaternion(0.00084600004, -0.0996463, 0.98764384, 0.12095332)
-bones/83/rotation = Quaternion(-0.034442652, 0.92794216, -0.09576601, -0.35856104)
-bones/84/rotation = Quaternion(0.17138954, 0.6411258, -0.7480511, -0.0016872297)
+bones/71/rotation = Quaternion(-0.0007859137, 0.12388256, 0.9859147, -0.11236009)
+bones/74/rotation = Quaternion(0.017116474, 0.98116636, -0.15624717, 0.11227907)
+bones/75/rotation = Quaternion(-0.094929315, 0.72681606, -0.68021405, 0.0059957183)
+bones/80/rotation = Quaternion(0.00083264697, -0.10815755, 0.98698044, 0.11904191)
+bones/83/rotation = Quaternion(-0.03249403, 0.9284039, -0.090685196, -0.35886854)
+bones/84/rotation = Quaternion(0.17176335, 0.64286053, -0.74647444, -0.0019022163)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Main_Char" unique_id=960978092]
 deterministic = true
